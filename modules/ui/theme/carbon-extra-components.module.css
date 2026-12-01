@@ -1,0 +1,69 @@
+.accordion-control {
+  color: var(--mantine-color-text);
+}
+
+.avatar-placeholder {
+  font-weight: 600;
+}
+
+.breadcrumb-separator {
+  color: var(--mantine-color-disabled-color);
+}
+
+.divider-label {
+  color: var(--mantine-color-text);
+  font-size: var(--mantine-font-size-md);
+  font-weight: 600;
+}
+
+.slider-thumb {
+  border-width: 0;
+  background-color: var(--carbon-text-1);
+}
+
+.step-icon {
+  font-weight: 600;
+}
+
+.data-label,
+.indicator-label,
+.notification-title {
+  font-weight: 600;
+}
+
+.data-label {
+  color: var(--carbon-text-secondary);
+}
+
+.empty {
+  padding: var(--mantine-spacing-xs);
+}
+
+.notification {
+  background-color: var(--carbon-popup);
+  border: 1px solid var(--carbon-border);
+  box-shadow: var(--mantine-shadow-md);
+}
+
+.progress-track {
+  background-color: var(--carbon-layer-accent);
+}
+
+.rating:not([data-filled]) {
+  fill: var(--carbon-layer-accent);
+  stroke: var(--carbon-layer-accent);
+}
+
+.skeleton[data-visible]::after {
+  background-color: var(--carbon-field);
+}
+
+.tree-label {
+  min-height: calc(2rem * var(--mantine-scale));
+  border-radius: var(--mantine-radius-xs);
+}
+
+.tree-label[data-selected] {
+  background-color: var(--mantine-primary-color-light);
+  color: var(--mantine-primary-color-light-color);
+}

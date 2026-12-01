@@ -1,0 +1,378 @@
+.button {
+  --button-height-xs: calc(1.5rem * var(--mantine-scale));
+  --button-height-sm: calc(2rem * var(--mantine-scale));
+  --button-height-md: calc(2.5rem * var(--mantine-scale));
+  --button-height-lg: calc(3rem * var(--mantine-scale));
+  --button-height-xl: calc(4rem * var(--mantine-scale));
+  --button-padding-x-xs: calc(0.75rem * var(--mantine-scale));
+  --button-padding-x-sm: calc(1rem * var(--mantine-scale));
+  --button-padding-x-md: calc(1rem * var(--mantine-scale));
+  --button-padding-x-lg: calc(1rem * var(--mantine-scale));
+  --button-padding-x-xl: calc(1rem * var(--mantine-scale));
+  --button-fz: var(--mantine-font-size-md);
+
+  font-weight: 400;
+  letter-spacing: 0.16px;
+}
+
+.button[data-variant="default"]:hover:not(:disabled, [data-disabled]) {
+  color: var(--carbon-text-on-color);
+  border-color: var(--carbon-button-secondary-hover);
+}
+
+.button[data-variant="default"]:active:not(:disabled, [data-disabled]) {
+  color: var(--carbon-text-on-color);
+  background-color: var(--carbon-button-secondary-active);
+  border-color: var(--carbon-button-secondary-active);
+}
+
+.button[data-variant="filled"]:active:not(
+    :disabled,
+    [data-disabled],
+    [data-loading]
+  ) {
+  background-color: var(--carbon-filled-active);
+}
+
+.button[data-variant="outline"]:hover:not(:disabled, [data-disabled]) {
+  color: var(--carbon-hover-color);
+  border-color: var(--carbon-hover-color);
+}
+
+.button[data-variant="outline"]:active:not(:disabled, [data-disabled]) {
+  color: var(--carbon-filled-active);
+  border-color: var(--carbon-filled-active);
+}
+
+.action-icon[data-variant="filled"]:active:not(:disabled, [data-disabled]) {
+  background-color: var(--carbon-filled-active);
+}
+
+.action-icon {
+  --ai-size-xs: calc(1.5rem * var(--mantine-scale));
+  --ai-size-sm: calc(2rem * var(--mantine-scale));
+  --ai-size-md: calc(2.5rem * var(--mantine-scale));
+  --ai-size-lg: calc(3rem * var(--mantine-scale));
+  --ai-size-xl: calc(4rem * var(--mantine-scale));
+}
+
+.input-wrapper {
+  --input-height-xs: calc(1.5rem * var(--mantine-scale));
+  --input-height-sm: calc(2rem * var(--mantine-scale));
+  --input-height-md: calc(2.5rem * var(--mantine-scale));
+  --input-height-lg: calc(3rem * var(--mantine-scale));
+  --input-height-xl: calc(4rem * var(--mantine-scale));
+}
+
+.input-wrapper[data-variant="default"] {
+  --input-bg: var(--carbon-field);
+  --input-bd: transparent;
+  --input-bd-focus: var(--mantine-primary-color-filled);
+}
+
+.input-wrapper[data-variant="default"] .input {
+  border-bottom-color: var(--carbon-border-strong);
+}
+
+.input-wrapper[data-variant="default"][data-error] {
+  --input-bd: transparent;
+  --input-bd-focus: transparent;
+}
+
+.input-wrapper[data-variant="default"][data-error] .input {
+  border-bottom-width: 2px;
+  border-bottom-color: var(--mantine-color-error);
+}
+
+.input-wrapper[data-variant="default"][data-success]:not([data-error]) {
+  --input-bd: transparent;
+  --input-bd-focus: transparent;
+}
+
+.input-wrapper[data-variant="default"][data-success]:not([data-error]) .input {
+  border-bottom-width: 2px;
+  border-bottom-color: var(--mantine-color-success);
+}
+
+@media (hover: hover) {
+  .input-wrapper[data-variant="default"]
+    .input:not(:disabled, [data-disabled], :focus, :focus-within):hover {
+    background-color: var(--carbon-hover);
+  }
+}
+
+.input-wrapper[data-variant="default"]
+  .input:not(:disabled, [data-disabled]):focus,
+.input-wrapper[data-variant="default"]
+  .input:not(:disabled, [data-disabled]):focus-within {
+  --input-bd: transparent;
+
+  background-color: var(--carbon-field);
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: -2px;
+}
+
+.input-wrapper[data-variant="default"][data-error]
+  .input:not(:disabled, [data-disabled]):focus,
+.input-wrapper[data-variant="default"][data-error]
+  .input:not(:disabled, [data-disabled]):focus-within {
+  outline-color: var(--mantine-color-error);
+}
+
+.checkbox {
+  --checkbox-size-xs: calc(1rem * var(--mantine-scale));
+  --checkbox-size-sm: calc(1rem * var(--mantine-scale));
+  --checkbox-size-md: calc(1rem * var(--mantine-scale));
+  --checkbox-color: var(--carbon-text-1) !important;
+  --checkbox-icon-color: var(--carbon-icon-inverse) !important;
+  --choice-size: var(--checkbox-size);
+}
+
+.radio {
+  --radio-size-xs: calc(1.125rem * var(--mantine-scale));
+  --radio-size-sm: calc(1.125rem * var(--mantine-scale));
+  --radio-size-md: calc(1.125rem * var(--mantine-scale));
+  --radio-icon-size-xs: calc(0.5625rem * var(--mantine-scale));
+  --radio-icon-size-sm: calc(0.5625rem * var(--mantine-scale));
+  --radio-icon-size-md: calc(0.5625rem * var(--mantine-scale));
+  --radio-color: var(--carbon-text-1);
+  --choice-size: var(--radio-size);
+}
+
+.choice-inner {
+  flex-shrink: 0;
+}
+
+.choice-body:has(> div > label) > .choice-inner {
+  margin-block-start: max(
+    0px,
+    calc((var(--label-lh) - var(--choice-size)) / 2)
+  );
+}
+
+.choice-body:has(> div > label) > div:has(> label) {
+  padding-block-start: max(
+    0px,
+    calc((var(--choice-size) - var(--label-lh)) / 2)
+  );
+}
+
+.choice:not(:checked, :disabled, [data-indeterminate]) {
+  background-color: transparent;
+  border-color: var(--carbon-text-1);
+}
+
+.radio .choice:checked:not(:disabled) {
+  background-color: transparent;
+  border-color: var(--carbon-text-1);
+}
+
+.radio .choice:checked:not(:disabled) + svg {
+  color: var(--carbon-text-1);
+}
+
+.switch {
+  --switch-color: var(--carbon-success);
+  --switch-width-xs: calc(2rem * var(--mantine-scale));
+  --switch-height-xs: calc(1rem * var(--mantine-scale));
+  --switch-thumb-size-xs: calc(0.625rem * var(--mantine-scale));
+  --switch-track-label-padding-xs: 3px;
+  --switch-width-sm: calc(3rem * var(--mantine-scale));
+  --switch-height-sm: calc(1.5rem * var(--mantine-scale));
+  --switch-thumb-size-sm: calc(1.125rem * var(--mantine-scale));
+  --switch-track-label-padding-sm: 3px;
+  --label-lh-sm: var(--switch-height-sm);
+}
+
+.switch input:not(:checked, :disabled) + .track {
+  --switch-bg: var(--carbon-toggle-off);
+
+  border-color: var(--carbon-toggle-off);
+}
+
+.segmented {
+  --sc-color: var(--carbon-text-1);
+  --sc-label-color: var(--carbon-icon-inverse);
+  --sc-radius: 4px;
+  --sc-font-size: var(--mantine-font-size-md);
+  --sc-padding: 0 calc(1rem * var(--mantine-scale));
+
+  height: calc(2.5rem * var(--mantine-scale));
+  padding: 0;
+  background-color: transparent;
+  border: 1px solid var(--carbon-text-1);
+}
+
+.segmented-indicator {
+  border-radius: 3px;
+}
+
+.segmented-label {
+  font-weight: 400;
+  line-height: calc(2.5rem * var(--mantine-scale));
+  color: var(--carbon-text-1);
+}
+
+.segmented-label[data-active] {
+  color: var(--carbon-icon-inverse);
+}
+
+.dropdown {
+  background-color: var(--carbon-popup);
+  border-color: var(--carbon-border);
+}
+
+.select-dropdown {
+  --combobox-padding: calc(0.25rem * var(--mantine-scale));
+
+  background-color: var(--carbon-popup);
+  border-color: var(--carbon-border);
+  padding-inline: 0;
+}
+
+.option {
+  min-height: calc(2.5rem * var(--mantine-scale));
+  padding: calc(0.25rem * var(--mantine-scale))
+    calc(0.75rem * var(--mantine-scale));
+  border-radius: 0;
+  font-size: var(--mantine-font-size-md);
+  font-weight: 400;
+  color: var(--mantine-color-text);
+  align-items: center;
+  align-content: center;
+}
+
+.option[data-combobox-active],
+.option[aria-selected="true"] {
+  font-weight: 600;
+}
+
+.option[data-combobox-selected]:not(
+    [aria-disabled="true"],
+    [data-combobox-disabled]
+  ) {
+  background-color: var(--carbon-hover);
+}
+
+@media (hover: hover) {
+  .option:not([aria-disabled="true"], [data-combobox-disabled]):hover {
+    background-color: var(--carbon-hover);
+  }
+}
+
+.option[aria-disabled="true"],
+.option[data-combobox-disabled] {
+  color: var(--mantine-color-disabled-color);
+  opacity: 1;
+}
+
+.select-empty,
+.select-group-label {
+  color: var(--mantine-color-dimmed);
+  padding-inline: calc(0.75rem * var(--mantine-scale));
+}
+
+.select-group-label {
+  font-size: var(--mantine-font-size-xs);
+}
+
+.select-chevron {
+  --combobox-chevron-color: var(--carbon-text-secondary);
+}
+
+.select-chevron path {
+  d: path("M3.75 5.75 7.5 9.5l3.75-3.75 1 1L7.5 11.5 2.75 6.75Z");
+}
+
+.select-input[data-variant="default"]:where(
+    [aria-expanded="true"],
+    [data-expanded],
+    :has([aria-expanded="true"])
+  ):not(:disabled, [data-disabled]) {
+  --input-bd: transparent;
+
+  background-color: var(--carbon-field);
+  outline: 2px solid var(--mantine-primary-color-filled);
+  outline-offset: -2px;
+}
+
+.select-pill {
+  --pill-height-xs: calc(1.125rem * var(--mantine-scale));
+  --pill-height-sm: calc(1.25rem * var(--mantine-scale));
+  --pill-height-md: calc(1.5rem * var(--mantine-scale));
+  --pill-height-lg: calc(1.5rem * var(--mantine-scale));
+
+  background-color: var(--carbon-layer-accent);
+  color: var(--mantine-color-text);
+  font-size: var(--mantine-font-size-xs);
+}
+
+.menu-item,
+.tab,
+.nav-link {
+  font-weight: 400;
+}
+
+.nav-link:hover {
+  background-color: var(--carbon-hover);
+}
+
+.nav-link[data-active],
+.nav-link[aria-current="page"] {
+  --nl-bg: var(--carbon-highlight);
+  --nl-color: var(--carbon-text-1);
+
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--mantine-primary-color-filled);
+}
+
+.tabs[data-variant="default"] .tab[data-active] {
+  color: var(--tabs-color);
+  font-weight: 600;
+}
+
+.tooltip {
+  --tooltip-bg: var(--carbon-tooltip-bg);
+  --tooltip-color: var(--carbon-tooltip-text);
+}
+
+.overlay {
+  --overlay-bg: var(--carbon-mask);
+}
+
+.surface,
+.shell-section {
+  background-color: var(--carbon-surface);
+}
+
+.surface {
+  --paper-border-color: var(--carbon-border);
+}
+
+.table {
+  --table-hover-color: var(--carbon-hover);
+  --table-striped-color: var(--carbon-hover);
+  --table-border-color: var(--carbon-border);
+
+  background-color: var(--carbon-surface);
+}
+
+.table-head {
+  background-color: var(--carbon-layer-accent);
+}
+
+.table-head th,
+.alert-title {
+  font-weight: 600;
+}
+
+.pagination-control:not([data-active]) {
+  border-color: transparent;
+}
+
+.badge {
+  --badge-radius: 0px;
+
+  font-weight: 400;
+  text-transform: none;
+}
