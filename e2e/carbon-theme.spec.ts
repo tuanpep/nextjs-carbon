@@ -39,10 +39,7 @@ test("applies Carbon controls and switches schemes with the keyboard", async ({
   await language.focus();
   await expect(language).toHaveCSS("outline-color", "rgb(15, 98, 254)");
   await expect(language).toHaveCSS("outline-width", "2px");
-  await expect(language).toHaveCSS(
-    "border-bottom-color",
-    "rgb(141, 141, 141)",
-  );
+  await expect(language).toHaveCSS("border-bottom-color", "rgb(141, 141, 141)");
   await page.keyboard.press("Escape");
   await page.keyboard.press("Tab");
   await expect(toggle).toBeFocused();
